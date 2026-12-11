@@ -1,13 +1,13 @@
 /// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
+import { svelteTesting } from '@testing-library/svelte/vite';
 
-export default defineConfig(({ mode }) => ({
-  plugins: [svelte()],
-  resolve: mode === 'test' ? { conditions: ['browser'] } : undefined,
+export default defineConfig({
+  plugins: [svelte(), svelteTesting()],
   test: {
     environment: 'jsdom',
     setupFiles: ['./vitest-setup.ts'],
     include: ['src/**/*.test.ts']
   }
-}));
+});
