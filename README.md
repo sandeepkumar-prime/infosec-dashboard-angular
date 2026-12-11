@@ -92,3 +92,16 @@ src/app
 
 * [`docs/MIGRATION_VALIDATION.md`](docs/MIGRATION_VALIDATION.md) – test scenarios with exact expected results.
 * [`docs/ANGULAR_FEATURE_COVERAGE.md`](docs/ANGULAR_FEATURE_COVERAGE.md) – every Angular construct used, where, and its expected Svelte equivalent.
+
+## Svelte 5 version
+
+A Svelte 5 port of this app lives side by side in [`svelte-app/`](svelte-app/) with its own
+`package.json` (Vite + Svelte 5 runes + TypeScript, Node `^20.19.0 || >=22.12.0`). The Angular code
+above is unchanged.
+
+```bash
+cd svelte-app && npm ci && npm run dev     # http://localhost:5173
+```
+
+* [`svelte-app/README.md`](svelte-app/README.md) – run, build, test and project structure.
+* [`svelte-app/MIGRATION_NOTES.md`](svelte-app/MIGRATION_NOTES.md) – how each Angular construct was translated.
