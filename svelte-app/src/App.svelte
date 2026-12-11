@@ -4,8 +4,6 @@
   import Sidebar from './lib/layout/Sidebar.svelte';
   import Toast from './lib/layout/Toast.svelte';
   import { matchRoute, router, startRouter } from './lib/router.svelte';
-  import Dashboard from './routes/dashboard/Dashboard.svelte';
-  import Reports from './routes/reports/Reports.svelte';
 
   let sidebarCollapsed = $state(false);
 
@@ -25,10 +23,15 @@
     <Sidebar collapsed={sidebarCollapsed} />
     <main class="content">
       {#if 'name' in route}
+        <!-- Route-level code splitting (Angular: loadChildren) -->
         {#if route.name === 'dashboard'}
-          <Dashboard />
+          {#await import('./routes/dashboard/Dashboard.svelte') then { default: Dashboard }}
+            <Dashboard />
+          {/await}
         {:else}
-          <Reports findingId={route.id} />
+          {#await import('./routes/reports/Reports.svelte') then { default: Reports }}
+            <Reports findingId={route.id} />
+          {/await}
         {/if}
       {/if}
     </main>
